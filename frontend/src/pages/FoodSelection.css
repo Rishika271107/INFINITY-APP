@@ -1,0 +1,324 @@
+body {
+  margin: 0;
+  background: #050505;
+  font-family: "Inter", sans-serif;
+}
+
+.food-selection-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 25%),
+    linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
+  color: #fff;
+  padding: 30px 40px 50px;
+}
+
+.food-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #d4af37;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 24px;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.food-back-btn:hover {
+  background: rgba(212, 175, 55, 0.08);
+  transform: translateY(-1px);
+}
+
+.food-selection-header h1 {
+  margin: 0;
+  font-size: 38px;
+  font-family: "Cormorant Garamond", serif;
+  color: #f9f4e8;
+}
+
+.food-selection-header p {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 17px;
+}
+
+.food-search-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.food-search-box {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 22px;
+  padding: 16px 18px;
+  color: #9a9a9a;
+}
+
+.food-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+}
+
+.food-search-box input::placeholder {
+  color: #8f8f8f;
+}
+
+.food-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: #d4af37;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 10px 4px;
+}
+
+.food-tabs {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.food-tabs button {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.food-tabs button:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #f3df8d;
+}
+
+.food-tabs .active {
+  background: #e7c857;
+  color: #111;
+  border: none;
+  font-weight: 700;
+}
+
+.food-found-text {
+  margin-top: 26px;
+}
+
+.food-found-text h2 {
+  margin: 0;
+  font-size: 30px;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.food-found-text p {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hotel-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 26px;
+}
+
+.hotel-card {
+  background: #111;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hotel-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(212, 175, 55, 0.12);
+}
+
+.hotel-image-wrap {
+  position: relative;
+  height: 245px;
+}
+
+.hotel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hotel-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(17, 17, 17, 0.92);
+  color: #d4af37;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.hotel-content {
+  padding: 20px 18px 18px;
+}
+
+.hotel-top-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.hotel-top-row h3 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+  font-family: "Cormorant Garamond", serif;
+  color: #fff8eb;
+}
+
+.hotel-location {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #bdbdbd;
+  font-size: 15px;
+}
+
+.hotel-rating {
+  background: #1fa75b;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: fit-content;
+}
+
+.hotel-cuisines {
+  margin-top: 18px;
+  color: #d4af37;
+  font-size: 18px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+}
+
+.hotel-description {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.5;
+  min-height: 48px;
+}
+
+.hotel-bottom-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #b8b8b8;
+  font-size: 15px;
+}
+
+.hotel-actions {
+  display: flex;
+  margin-top: 18px;
+}
+
+.view-menu-btn {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  background: linear-gradient(135deg, #f0d56d, #d4af37);
+  color: #111;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.view-menu-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.18);
+}
+
+.no-results-card {
+  grid-column: 1 / -1;
+  background: #111;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.no-results-card h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-family: "Cormorant Garamond", serif;
+  color: #fff7e5;
+}
+
+.no-results-card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .food-selection-page {
+    padding: 22px 18px 40px;
+  }
+
+  .food-selection-header h1 {
+    font-size: 30px;
+  }
+
+  .food-selection-header p {
+    font-size: 15px;
+  }
+
+  .hotel-image-wrap {
+    height: 220px;
+  }
+
+  .hotel-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hotel-bottom-info {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
