@@ -16,6 +16,8 @@ function DecorationConfirm() {
     duration: 1,
   });
 
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setConfirmData((prev) => ({
@@ -28,7 +30,11 @@ function DecorationConfirm() {
   const total = pricePerDay * Number(confirmData.duration || 1);
 
   const handleConfirmBooking = () => {
-    alert("Decoration booking confirmed successfully!");
+    setShowSuccessPopup(true);
+  };
+
+  const handlePopupClose = () => {
+    setShowSuccessPopup(false);
     navigate("/user/home");
   };
 
@@ -37,7 +43,9 @@ function DecorationConfirm() {
       <div className="confirm-wrapper">
         <button
           className="back-btn"
-          onClick={() => navigate("/services/decoration/select", { state: data })}
+          onClick={() =>
+            navigate("/services/decoration/select", { state: data })
+          }
         >
           ← BACK
         </button>
@@ -51,6 +59,7 @@ function DecorationConfirm() {
         </div>
 
         <h1 className="page-title">CONFIRM BOOKING</h1>
+
         <p className="decorator-name">
           {decorator.name || "Celebration Co."} — {decorator.city || "Hyderabad"}
         </p>
@@ -106,7 +115,7 @@ function DecorationConfirm() {
             <h2>PRICE SUMMARY</h2>
 
             <div className="summary-row">
-              <span>Price per Day</span>
+              <span>Decoration Charge</span>
               <span>₹{pricePerDay.toLocaleString()}</span>
             </div>
 
@@ -128,6 +137,39 @@ function DecorationConfirm() {
           </div>
         </div>
       </div>
+
+      {showSuccessPopup && (
+  <div className="success-popup-overlay">
+
+    {/* CONFETTI HERE */}
+    <div className="confetti-container">
+      {Array.from({ length: 60 }).map((_, i) => (
+        <span
+          key={i}
+          className="confetti"
+          style={{
+            left: `${Math.random() * 100}%`,
+            animationDuration: `${3 + Math.random() * 3}s`,
+            animationDelay: `${Math.random() * 2}s`,
+          }}
+        ></span>
+      ))}
+    </div>
+
+    {/* YOUR POPUP */}
+    <div className="success-popup">
+      <div className="success-icon">✓</div>
+      <h2>Congratulations!</h2>
+      <p>Your decoration booking has been confirmed successfully.</p>
+      <p>We will let you know shortly.</p>
+
+      <button className="success-popup-btn" onClick={handlePopupClose}>
+        OK
+      </button>
+    </div>
+
+  </div>
+)}
     </div>
   );
 }

@@ -43,7 +43,9 @@ function CustomizeDecoration() {
       <div className="custom-wrapper">
         <button
           className="back-btn"
-          onClick={() => navigate("/services/decoration/select", { state: passedData })}
+          onClick={() =>
+            navigate("/services/decoration/select", { state: passedData })
+          }
         >
           ← BACK
         </button>
@@ -88,14 +90,14 @@ function CustomizeDecoration() {
             <textarea
               name="description"
               rows="6"
-              placeholder="Describe how you want the decoration..."
+              placeholder="Describe the decoration style, colors, flowers, stage setup, balloon design, entrance decor, lighting, or anything else you want..."
               value={customData.description}
               onChange={handleChange}
             ></textarea>
           </div>
 
           <button className="gold-btn" onClick={handleBookNow}>
-            BOOK NOW
+          NEXT →
           </button>
         </div>
       </div>

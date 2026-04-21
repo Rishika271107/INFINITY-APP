@@ -1,0 +1,265 @@
+.decorator-page {
+  min-height: 100vh;
+  background: #000000;
+  color: #f5f5f5;
+  padding: 28px 20px 48px;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+.decorator-wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #b8a37a;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-bottom: 22px;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #d4af37;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.step {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1d1d1d;
+  color: #cfcfcf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.step.active {
+  background: #d4af37;
+  color: #111111;
+}
+
+.line {
+  flex: 1;
+  max-width: 220px;
+  height: 2px;
+  background: #2b2b2b;
+  margin: 0 12px;
+}
+
+.active-line {
+  background: #7d6420;
+}
+
+.page-title {
+  font-size: 42px;
+  color: #d4af37;
+  margin-bottom: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.decorator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.decorator-card {
+  background: linear-gradient(135deg, #161616, #1d1d1d);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 20px;
+  padding: 20px 20px;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.04);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.decorator-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.09);
+}
+
+.decorator-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.decorator-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.decorator-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.12);
+  color: #d4af37;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.decorator-top h2 {
+  margin: 0 0 6px;
+  color: #f0ece3;
+  font-size: 18px;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.decorator-top p {
+  margin: 0 0 6px;
+  color: #a8a8a8;
+  font-size: 14px;
+}
+
+.decorator-top span {
+  color: #8d8d8d;
+  font-size: 13px;
+}
+
+.rating {
+  color: #d4af37;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.decorator-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.decorator-bottom h3 {
+  margin: 0;
+  color: #d4af37;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.book-btn,
+.customize-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.book-btn {
+  background: linear-gradient(90deg, #4a3b15, #6b5420);
+  color: #d4af37;
+}
+
+.book-btn:hover {
+  background: linear-gradient(90deg, #6b5420, #8b6c23);
+  transform: translateY(-2px);
+}
+
+.customize-btn {
+  background: linear-gradient(90deg, #b8860b, #d4af37, #c9971a);
+  color: #121212;
+  box-shadow: 0 8px 18px rgba(212, 175, 55, 0.14);
+}
+
+.customize-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(212, 175, 55, 0.22);
+}
+
+@media (max-width: 1100px) {
+  .page-title {
+    font-size: 34px;
+  }
+
+  .decorator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decorator-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .decorator-page {
+    padding: 22px 14px 36px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .step {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .line {
+    max-width: 40px;
+    margin: 0 8px;
+  }
+
+  .decorator-card {
+    padding: 20px;
+    min-height: 220px;
+  }
+
+  .decorator-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .decorator-bottom h3 {
+    font-size: 22px;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .book-btn,
+  .customize-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

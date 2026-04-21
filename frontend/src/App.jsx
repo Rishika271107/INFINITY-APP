@@ -22,11 +22,11 @@ import FoodSupplyDetails from "./pages/FoodSupplyDetails";
 import FoodSelection from "./pages/FoodSelection";
 import FoodMenu from "./pages/FoodMenu";
 
+// Decoration Pages
 import DecorationDetails from "./pages/DecorationDetails";
-import DecoratorList from "./pages/DecoratorList";
+import DecoratorList from "./pages/DecorationList";
 import CustomizeDecoration from "./pages/CustomizeDecoration";
 import DecorationConfirm from "./pages/DecorationConfirm";
-
 
 function App() {
   return (
@@ -36,36 +36,45 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/role-selection" element={<RoleSelection />} />
 
-        {/* User Auth */}
+        {/* User Auth Routes */}
         <Route path="/user/login" element={<UserLogin />} />
         <Route path="/user/signup" element={<UserSignup />} />
 
-        {/* Dashboard */}
+        {/* User Dashboard */}
         <Route path="/user/home" element={<UserDashboard />} />
 
-        {/* User Pages */}
+        {/* User Feature Pages */}
         <Route path="/user/budget-tracker" element={<BudgetTracker />} />
         <Route path="/user/past" element={<PastActivities />} />
         <Route path="/user/reminder" element={<ReminderPage />} />
         <Route path="/user/calendar" element={<CalendarPage />} />
 
-        {/* Venue Flow */}
+        {/* Venue Routes */}
         <Route path="/services/venue" element={<VenueDetails />} />
         <Route path="/services/venue/select" element={<VenueSelection />} />
         <Route path="/services/venue/confirm" element={<VenueConfirm />} />
 
-        {/* Food Flow */}
+        {/* Food Routes */}
         <Route path="/services/food" element={<FoodSupplyDetails />} />
         <Route path="/services/food/select" element={<FoodSelection />} />
         <Route path="/services/food/menu/:id" element={<FoodMenu />} />
 
-        <Route path="/decoration" element={<DecorationDetails />} />
-        <Route path="/decorators" element={<DecoratorList />} />
-        <Route path="/customize" element={<CustomizeDecoration />} />
-        <Route path="/decoration-confirm" element={<DecorationConfirm />} />
-      
+        {/* Decoration Routes */}
+        <Route path="/services/decoration" element={<DecorationDetails />} />
+        <Route
+          path="/services/decoration/decorators"
+          element={<DecoratorList />}
+        />
+        <Route
+          path="/services/decoration/customize"
+          element={<CustomizeDecoration />}
+        />
+        <Route
+          path="/services/decoration/confirm"
+          element={<DecorationConfirm />}
+        />
 
-        {/* Fallback */}
+        {/* Fallback Route */}
         <Route path="*" element={<Home />} />
       </Routes>
     </Router>

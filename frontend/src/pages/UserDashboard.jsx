@@ -37,13 +37,19 @@ function UserDashboard() {
       return;
     }
 
-    const parsedUser = JSON.parse(savedUser);
+    try {
+      const parsedUser = JSON.parse(savedUser);
 
-    setUserData({
-      name: parsedUser.name || "Guest User",
-      email: parsedUser.email || "guest@example.com",
-      phone: parsedUser.phone || "Not available",
-    });
+      setUserData({
+        name: parsedUser?.name || "Guest User",
+        email: parsedUser?.email || "guest@example.com",
+        phone: parsedUser?.phone || "Not available",
+      });
+    } catch (error) {
+      console.error("Invalid user data in localStorage:", error);
+      localStorage.removeItem("loggedInUser");
+      navigate("/user/login");
+    }
   }, [navigate]);
 
   const services = [
@@ -53,6 +59,7 @@ function UserDashboard() {
       icon: <Building2 size={28} />,
       details:
         "Browse luxury venues, banquet halls, outdoor spaces, and destination event locations.",
+      route: "/services/venue",
     },
     {
       title: "FOOD SUPPLY",
@@ -60,6 +67,7 @@ function UserDashboard() {
       icon: <UtensilsCrossed size={28} />,
       details:
         "Choose catering packages, hotel menus, veg and non-veg varieties, and custom food services.",
+      route: "/services/food",
     },
     {
       title: "DECORATION",
@@ -67,6 +75,7 @@ function UserDashboard() {
       icon: <Flower2 size={28} />,
       details:
         "Choose floral themes, stage decor, lighting, and luxury ambience styles.",
+      route: "/services/decoration",
     },
     {
       title: "FASHION DESIGNING",
@@ -74,6 +83,7 @@ function UserDashboard() {
       icon: <Shirt size={28} />,
       details:
         "Select outfits, styling themes, and designer consultation options.",
+      route: "/services/fashion",
     },
     {
       title: "PHOTOGRAPHY",
@@ -81,6 +91,7 @@ function UserDashboard() {
       icon: <Camera size={28} />,
       details:
         "Book photographers, studio packages, and event shoot coverage.",
+      route: "/services/photography",
     },
     {
       title: "TOURIST PLACES",
@@ -88,6 +99,7 @@ function UserDashboard() {
       icon: <MapPin size={28} />,
       details:
         "Discover destination event options, travel arrangements, and nearby attractions.",
+      route: "/services/tourist-places",
     },
     {
       title: "MAKEUP",
@@ -95,6 +107,7 @@ function UserDashboard() {
       icon: <Sparkles size={28} />,
       details:
         "Book makeup artists, bridal makeup, and beauty package services.",
+      route: "/services/makeup",
     },
     {
       title: "BUDGET TRACKER",
@@ -102,6 +115,7 @@ function UserDashboard() {
       icon: <Calculator size={28} />,
       details:
         "Track event budget, compare expenses, and manage cost planning.",
+      route: "/user/budget-tracker",
     },
     {
       title: "AI HELP",
@@ -109,6 +123,40 @@ function UserDashboard() {
       icon: <Bot size={28} />,
       details:
         "Use AI help for event ideas, budget suggestions, theme planning, and quick guidance.",
+      route: "/services/ai-help",
+    },
+  ];
+
+  const sidebarItems = [
+    {
+      label: "Services",
+      icon: <Building2 size={20} />,
+      action: () => setActiveTab("services"),
+    },
+    {
+      label: "Budget Tracker",
+      icon: <Calculator size={20} />,
+      action: () => navigate("/user/budget-tracker"),
+    },
+    {
+      label: "Past Activities",
+      icon: <History size={20} />,
+      action: () => navigate("/user/past"),
+    },
+    {
+      label: "Reminder",
+      icon: <Bell size={20} />,
+      action: () => navigate("/user/reminder"),
+    },
+    {
+      label: "Profile",
+      icon: <User size={20} />,
+      action: () => setActiveTab("profile"),
+    },
+    {
+      label: "Calendar",
+      icon: <CalendarDays size={20} />,
+      action: () => navigate("/user/calendar"),
     },
   ];
 
@@ -117,20 +165,12 @@ function UserDashboard() {
     navigate("/user/login");
   };
 
-  const handleServiceClick = (serviceTitle) => {
-    const serviceRoutes = {
-      VENUE: "/services/venue",
-      "FOOD SUPPLY": "/services/food",
-      DECORATION: "/services/decoration",
-      "BUDGET TRACKER": "/user/budget-tracker",
-    };
-
-    if (serviceRoutes[serviceTitle]) {
-      navigate(serviceRoutes[serviceTitle]);
-      return;
+  const handleServiceClick = (service) => {
+    if (service.route) {
+      navigate(service.route);
+    } else {
+      alert(`${service.title} page is not created yet.`);
     }
-
-    alert(`${serviceTitle} page is not created yet.`);
   };
 
   const renderServices = () => {
@@ -146,7 +186,7 @@ function UserDashboard() {
             <div
               className="dashboard-service-card"
               key={index}
-              onClick={() => handleServiceClick(service.title)}
+              onClick={() => handleServiceClick(service)}
             >
               <div className="dashboard-service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
@@ -176,15 +216,14 @@ function UserDashboard() {
   };
 
   const renderContent = () => {
-    if (activeTab === "services") {
-      return renderServices();
+    switch (activeTab) {
+      case "services":
+        return renderServices();
+      case "profile":
+        return renderProfile();
+      default:
+        return renderServices();
     }
-
-    if (activeTab === "profile") {
-      return renderProfile();
-    }
-
-    return null;
   };
 
   return (
@@ -196,35 +235,12 @@ function UserDashboard() {
         </div>
 
         <nav className="sidebar-menu">
-          <button onClick={() => setActiveTab("services")}>
-            <Building2 size={20} />
-            Services
-          </button>
-
-          <button onClick={() => navigate("/user/budget-tracker")}>
-            <Calculator size={20} />
-            Budget Tracker
-          </button>
-
-          <button onClick={() => navigate("/user/past")}>
-            <History size={20} />
-            Past Activities
-          </button>
-
-          <button onClick={() => navigate("/user/reminder")}>
-            <Bell size={20} />
-            Reminder
-          </button>
-
-          <button onClick={() => setActiveTab("profile")}>
-            <User size={20} />
-            Profile
-          </button>
-
-          <button onClick={() => navigate("/user/calendar")}>
-            <CalendarDays size={20} />
-            Calendar
-          </button>
+          {sidebarItems.map((item, index) => (
+            <button key={index} onClick={item.action}>
+              {item.icon}
+              {item.label}
+            </button>
+          ))}
 
           <button onClick={handleLogout}>
             <LogOut size={20} />

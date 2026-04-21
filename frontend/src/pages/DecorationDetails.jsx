@@ -8,7 +8,6 @@ function DecorationDetails() {
   const [formData, setFormData] = useState({
     decorationType: "",
     city: "",
-    budget: "",
     date: "",
     time: "",
   });
@@ -22,16 +21,22 @@ function DecorationDetails() {
   };
 
   const handleContinue = () => {
-    navigate("/services/decoration/select", { state: formData });
+    const { decorationType, city, date, time } = formData;
+
+    if (!decorationType || !city || !date || !time) {
+      alert("Please fill all fields before continuing.");
+      return;
+    }
+
+    navigate("/services/decoration/decorators", {
+      state: formData,
+    });
   };
 
   return (
     <div className="decoration-page">
       <div className="decoration-wrapper">
-        <button
-          className="back-btn"
-          onClick={() => navigate("/user/home")}
-        >
+        <button className="back-btn" onClick={() => navigate("/user/home")}>
           ← BACK TO DASHBOARD
         </button>
 
@@ -41,6 +46,8 @@ function DecorationDetails() {
           <div className="step">2</div>
           <div className="line"></div>
           <div className="step">3</div>
+          <div className="line"></div>
+          <div className="step">4</div>
         </div>
 
         <h1 className="page-title">DECORATION DETAILS</h1>
@@ -54,7 +61,7 @@ function DecorationDetails() {
                 value={formData.decorationType}
                 onChange={handleChange}
               >
-                <option value="">Select type</option>
+                <option value="">Select decoration type</option>
                 <option value="Floral">Floral</option>
                 <option value="Balloon">Balloon</option>
                 <option value="Traditional">Traditional</option>
@@ -85,35 +92,29 @@ function DecorationDetails() {
               </select>
             </div>
 
-            <div className="form-group">
-              <label>BUDGET (₹)</label>
-              <input
-                type="number"
-                name="budget"
-                placeholder="e.g., 50000"
-                value={formData.budget}
-                onChange={handleChange}
-              />
-            </div>
+            <div className="row">
+              <div className="form-group">
+                <label>DATE</label>
+                <input
+                  type="date"
+                  name="date"
+                  value={formData.date}
+                  onChange={handleChange}
+                />
+              </div>
 
-            <div className="form-group">
-              <label>DATE</label>
-              <input
-                type="date"
-                name="date"
-                value={formData.date}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="form-group full-width-half">
-              <label>TIME</label>
-              <input
-                type="time"
-                name="time"
-                value={formData.time}
-                onChange={handleChange}
-              />
+              <div className="form-group">
+                <label>TIME</label>
+                <input
+                  type="time"
+                  name="time"
+                  value={formData.time}
+                  onChange={(e) => {
+                    handleChange(e);
+                    e.target.blur();
+                  }}
+                />
+              </div>
             </div>
           </div>
 
